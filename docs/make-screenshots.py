@@ -31,7 +31,7 @@ def line_chart(d, xy, pts, color):
 # ---- Shot 1: overview ----
 img = Image.new('RGB', (1400, 900), BG); d = ImageDraw.Draw(img)
 d.text((24,18), 'Sentinel — Autonomous Solana Market Agent', fill=TXT, font=font(24, True))
-mode = 'DEMO MODE - sample data' if state['demoMode'] else 'LIVE - CoinGecko API'
+mode = state.get('sourceLabel') or ('DEMO MODE - sample data' if state['demoMode'] else 'LIVE')
 d.text((24,52), f"plan -> execute -> reflect - paper trading only - {mode}", fill=MUT, font=font(13))
 pf = state['portfolio']
 cards = [('Paper equity', f"${pf['equity']:,.2f}"), ('Cash', f"${pf['cash']:,.2f}"),
@@ -60,8 +60,8 @@ for m in state['markets'][:11]:
     d.text((400,y), f"vol ${m['total_volume']/1e6:.0f}M", fill=MUT, font=font(12))
     if sc: d.text((540,y), f"score {sc['score']}", fill=ACC, font=font(12, True)); d.text((640,y), sc['reasons'][0][:40], fill=MUT, font=font(11))
     y += 29
-d.text((38,826), 'Market data by CoinGecko', fill=ACC, font=font(12))
-panel(d, (894,484,1376,856), 'Backtest - 90d CoinGecko history')
+d.text((38,826), 'Market data by CoinGecko / GeckoTerminal', fill=ACC, font=font(12))
+panel(d, (894,484,1376,856), 'Backtest - 90d history (CoinGecko / GeckoTerminal)')
 d.text((908,522), f"Return {bt['returnPct']}%  -  trades {bt['trades']}  -  win rate {bt['winRate']}%", fill=TXT, font=font(13, True))
 line_chart(d, (908,570,1360,700), [c['equity'] for c in bt['equityCurve']], ACC2)
 y = 730

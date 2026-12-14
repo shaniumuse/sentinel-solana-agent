@@ -5,7 +5,7 @@ let eqChart, btChart;
 
 async function refresh() {
   const s = await (await fetch('/api/state')).json();
-  $('mode').textContent = s.demoMode ? 'DEMO MODE · sample data (add COINGECKO_API_KEY for live)' : 'LIVE · CoinGecko API';
+  $('mode').textContent = s.sourceLabel || (s.demoMode ? 'DEMO MODE · sample data' : 'LIVE');
   $('mode').className = 'badge' + (s.demoMode ? '' : ' live');
   $('equity').textContent = fmt$(s.portfolio.equity);
   $('cash').textContent = fmt$(s.portfolio.cash);

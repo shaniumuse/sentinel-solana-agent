@@ -54,3 +54,19 @@ Deadline: 2026-12-15T23:59Z
 ## Notes
 - No real funds, no private keys in repo; CoinGecko key only via env.
 - Sample data (data/sample.json) is synthetic and only used in DEMO MODE.
+
+## Update 2026-12-14 — keyless LIVE mode via GeckoTerminal
+CoinGecko demo-key signup is captcha-blocked, so Sentinel now runs live
+without a key: `src/geckoterminal.js` uses the GeckoTerminal public API
+(CoinGecko's onchain DEX API) — Solana trending pools, pool OHLCV (daily,
+hourly fallback for young pools), token info — normalized into the same
+market rows as the CoinGecko path. With COINGECKO_API_KEY set, the original
+CoinGecko API path is used unchanged. Dashboard badge shows
+"LIVE · GeckoTerminal (CoinGecko onchain API, no key)"; DEMO sample data is
+only a fallback if the live source is unreachable. Backtest now aligns
+unequal-length series by timestamp.
+Verification: 13/13 tests pass (6 new GeckoTerminal tests with mocked
+responses). Live cycle against the real API: 20 real pools, 12 scored,
+4 paper BUYs (agenc/two/punch/brok), on-chain enrichment via Solana RPC,
+equity $9,980.01. Live backtest on trending-pool history: +36.04%,
+24 trades, 11 closed, 45.5% win rate. Screenshots regenerated from live data.

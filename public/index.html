@@ -27,13 +27,13 @@
   <section class="grid">
     <div class="panel wide"><h2>Solana ecosystem markets &amp; agent scores</h2>
       <table id="mkt"><thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>7d</th><th>Volume</th><th>Score</th><th>Why</th></tr></thead><tbody></tbody></table>
-      <p class="attr">Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+      <p class="attr">Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · onchain pools via <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko's DEX API)</p>
     </div>
     <div class="panel"><h2>Positions &amp; mandate</h2><div id="positions"></div><pre id="mandate"></pre>
-      <h2>Backtest (90d, CoinGecko history)</h2><button id="runBt">Run backtest</button><div id="btOut"></div><canvas id="btChart"></canvas>
+      <h2>Backtest (90d history)</h2><button id="runBt">Run backtest</button><div id="btOut"></div><canvas id="btChart"></canvas>
     </div>
   </section>
 </main>
-<footer>Sentinel is a hackathon demo. Paper trading only — no real funds are moved. Market data by CoinGecko; on-chain reads via Solana RPC.</footer>
+<footer>Sentinel is a hackathon demo. Paper trading only — no real funds are moved. Market data by CoinGecko (GeckoTerminal onchain API when no key is set); on-chain reads via Solana RPC.</footer>
 <script src="app.js"></script>
 </body></html>

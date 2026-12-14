@@ -52,7 +52,10 @@ guardrail status, equity curve.
 
 ## How CoinGecko API is used
 
-CoinGecko is the agent's sensory system — every signal starts there:
+CoinGecko is the agent's sensory system — every signal starts there. Sentinel
+supports two live CoinGecko data paths and picks automatically:
+
+**Path A — CoinGecko API (when `COINGECKO_API_KEY` is set)**
 
 | Endpoint | Used for |
 |---|---|
@@ -61,11 +64,25 @@ CoinGecko is the agent's sensory system — every signal starts there:
 | `GET /coins/{id}` | Mapping a CoinGecko coin to its Solana mint (`platforms.solana`) for on-chain enrichment |
 | `GET /search/trending` | Attention signal surfaced in the agent's planning step |
 
-The client (`src/coingecko.js`) sends the demo key via the
-`x-cg-demo-api-key` header, caches responses for 60s, spaces calls to respect
-demo-plan rate limits, backs off exponentially on HTTP 429, and degrades to
-bundled sample data instead of crashing. Market data shown in the dashboard is
-attributed to CoinGecko in the UI footer of the markets panel.
+**Path B — GeckoTerminal API (no key; the default live mode)**
+
+[GeckoTerminal](https://www.geckoterminal.com) is CoinGecko's onchain DEX
+data API. Its public tier needs no key, so Sentinel runs **live out of the
+box** on real Solana pool data:
+
+| Endpoint | Used for |
+|---|---|
+| `GET /networks/solana/trending_pools?include=base_token,quote_token,dex` | The candidate universe: trending Solana pools with price, 1h/24h change, 24h volume, market cap/FDV, reserves and transaction counts, normalized into the same market rows Path A produces |
+| `GET /networks/solana/pools/{address}/ohlcv/day` (hourly fallback for young pools) | Volatility, drawdown and trend statistics for scoring; history for the backtester; the 7d momentum input is derived from this series |
+| `GET /networks/solana/tokens/{mint}/info` | Token identity, GT score and holder count; the mint feeds Solana RPC enrichment |
+
+Both clients cache responses for 60s, space calls to respect public rate
+limits, and back off exponentially on HTTP 429. The dashboard badge always
+states which source is live (`LIVE · CoinGecko API` or
+`LIVE · GeckoTerminal (CoinGecko onchain API, no key)`). Bundled sample data
+(DEMO MODE) is only a last-resort fallback if the live source is unreachable,
+and is badged as such. Market data shown in the dashboard is attributed to
+CoinGecko / GeckoTerminal in the UI footer of the markets panel.
 
 ## Solana integration
 
@@ -84,14 +101,16 @@ Requirements: Node.js ≥ 20. No dependencies to install.
 ```bash
 git clone https://github.com/shaniumuse/sentinel-solana-agent
 cd sentinel-solana-agent
-cp .env.example .env   # optional: add COINGECKO_API_KEY for live data
+cp .env.example .env   # optional: add COINGECKO_API_KEY to use the CoinGecko API path
 npm start              # http://localhost:4173
 ```
 
-Without a key the app runs in **DEMO MODE** on bundled sample data (clearly
-badged in the UI) so judges can explore everything offline. Get a free demo
-key at https://www.coingecko.com/en/developers/dashboard and set
-`COINGECKO_API_KEY` in `.env` (or your shell) for live CoinGecko data.
+No key is required to run live: without one, Sentinel uses the keyless
+GeckoTerminal public API (CoinGecko's onchain DEX API) and the dashboard
+badge reads `LIVE · GeckoTerminal`. To use the CoinGecko API instead, get a
+free demo key at https://www.coingecko.com/en/developers/dashboard and set
+`COINGECKO_API_KEY` in `.env` (or your shell). Bundled sample data (DEMO
+MODE, clearly badged) only appears if the live source is unreachable.
 
 Run the tests and the CLI backtest:
 
@@ -103,7 +122,8 @@ npm run backtest
 ## Project layout
 
 ```
-src/coingecko.js   CoinGecko client (cache, backoff, demo fallback)
+src/coingecko.js   Market-data client: CoinGecko API path + GeckoTerminal delegation
+src/geckoterminal.js  GeckoTerminal client (keyless live pools, OHLCV, token info)
 src/solana.js      Read-only Solana RPC client
 src/scoring.js     Transparent candidate scoring + chart statistics
 src/engine.js      Guardrailed paper-trading engine (the mandate)
@@ -142,4 +162,4 @@ docs/              Screenshots + snapshot renderer
 Built by SN (shaniumuse) with Muse, an AI agent — fittingly, an agent
 built by an agent, with a human setting the mandate.
 
-*Market data by [CoinGecko](https://www.coingecko.com).*
+*Market data by [CoinGecko](https://www.coingecko.com) and [GeckoTerminal](https://www.geckoterminal.com) (CoinGecko's onchain DEX API).*

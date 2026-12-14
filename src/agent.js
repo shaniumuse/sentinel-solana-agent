@@ -24,7 +24,7 @@ export class Sentinel {
   async runCycle() {
     this.cycle++;
     // PLAN
-    this.#note('plan', `Cycle ${this.cycle}: fetch Solana-ecosystem markets (CoinGecko), score top ${this.universeSize} by volume, enrich top candidates on-chain, then act within mandate.`);
+    this.#note('plan', `Cycle ${this.cycle}: fetch Solana markets via ${this.cg.sourceLabel}, score top ${this.universeSize} by volume, enrich top candidates on-chain, then act within mandate.`);
     // OBSERVE
     const markets = await this.cg.solanaMarkets(50);
     this.lastMarkets = markets;
@@ -35,7 +35,16 @@ export class Sentinel {
     const scored = [];
     for (const m of universe) {
       let stats;
-      try { const ch = await this.cg.marketChart(m.id, 30); stats = chartStats(ch.prices); }
+      try {
+        const ch = await this.cg.marketChart(m.id, 30); stats = chartStats(ch.prices);
+        // GeckoTerminal rows have no 7d field: derive it from chart history.
+        if (m.price_change_percentage_7d_in_currency == null && ch.prices?.length > 1) {
+          const last = ch.prices[ch.prices.length - 1];
+          const target = last[0] - 7 * 86_400_000;
+          const ref = [...ch.prices].reverse().find(p => p[0] <= target) || ch.prices[0];
+          if (ref[1] > 0) m.price_change_percentage_7d_in_currency = +((last[1] / ref[1] - 1) * 100).toFixed(2);
+        }
+      }
       catch { stats = chartStats(null); }
       scored.push({ ...scoreCoin(m, stats), stats });
     }
@@ -74,7 +83,8 @@ export class Sentinel {
 
   state() {
     return {
-      demoMode: this.cg.demoMode, cycle: this.cycle, thresholdBias: this.thresholdBias,
+      demoMode: this.cg.demoMode, dataSource: this.cg.source, sourceLabel: this.cg.sourceLabel,
+      live: !this.cg.demoMode, cycle: this.cycle, thresholdBias: this.thresholdBias,
       mandate: this.engine.m, portfolio: this.engine.snapshot(this.lastPrices),
       scores: this.lastScores, markets: this.lastMarkets.slice(0, 20),
       enrichment: this.enrichment, log: this.log.slice(-80),
