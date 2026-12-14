@@ -1,0 +1,16 @@
+{
+  "description": "Sentinel — an autonomous Solana market agent powered by CoinGecko data. Plan-and-execute loop with reflection, transparent scoring, guardrailed paper trading and backtesting.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "main": "src/server.js",
+  "name": "sentinel-solana-agent",
+  "scripts": {
+    "backtest": "node src/backtest-cli.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

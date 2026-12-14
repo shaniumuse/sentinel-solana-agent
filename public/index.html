@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel — Autonomous Solana Market Agent</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head><body>
+<header>
+  <div><h1>🛡 Sentinel</h1><p class="sub">Autonomous Solana market agent · plan → execute → reflect · paper trading only</p></div>
+  <div class="head-actions">
+    <span id="mode" class="badge">…</span>
+    <button id="walletBtn">Connect Phantom (read-only)</button>
+    <span id="walletInfo"></span>
+  </div>
+</header>
+<main>
+  <section class="cards">
+    <div class="card"><label>Paper equity</label><strong id="equity">—</strong></div>
+    <div class="card"><label>Cash</label><strong id="cash">—</strong></div>
+    <div class="card"><label>Open positions</label><strong id="npos">—</strong></div>
+    <div class="card"><label>Agent cycle</label><strong id="cycle">—</strong></div>
+    <div class="card"><label>Guardrail state</label><strong id="halt">—</strong></div>
+  </section>
+  <section class="grid">
+    <div class="panel wide"><h2>Equity curve</h2><canvas id="eqChart"></canvas></div>
+    <div class="panel"><h2>Agent decisions <button id="runCycle" class="mini">Run cycle now</button></h2><ul id="log" class="feed"></ul></div>
+  </section>
+  <section class="grid">
+    <div class="panel wide"><h2>Solana ecosystem markets &amp; agent scores</h2>
+      <table id="mkt"><thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>7d</th><th>Volume</th><th>Score</th><th>Why</th></tr></thead><tbody></tbody></table>
+      <p class="attr">Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+    </div>
+    <div class="panel"><h2>Positions &amp; mandate</h2><div id="positions"></div><pre id="mandate"></pre>
+      <h2>Backtest (90d, CoinGecko history)</h2><button id="runBt">Run backtest</button><div id="btOut"></div><canvas id="btChart"></canvas>
+    </div>
+  </section>
+</main>
+<footer>Sentinel is a hackathon demo. Paper trading only — no real funds are moved. Market data by CoinGecko; on-chain reads via Solana RPC.</footer>
+<script src="app.js"></script>
+</body></html>

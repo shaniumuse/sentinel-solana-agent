@@ -1,0 +1,19 @@
+:root{--bg:#0b1020;--panel:#141a2e;--line:#232c47;--txt:#e8ecf6;--mut:#93a0bd;--acc:#14f195;--acc2:#9945ff;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:26px}.sub{color:var(--mut);margin:4px 0 0}
+.badge{background:#3a2b00;color:#ffd166;border:1px solid #6b5200;padding:4px 10px;border-radius:999px;font-size:12px}
+.badge.live{background:#06351f;color:var(--acc);border-color:#0b5c36}
+button{background:var(--acc2);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}button.mini{padding:3px 9px;font-size:12px}
+main{padding:20px 24px;max-width:1400px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card label{color:var(--mut);font-size:12px;display:block}.card strong{font-size:22px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.pos{color:var(--acc)}.neg{color:var(--bad)}.score{font-weight:700}
+.feed{list-style:none;padding:0;margin:0;max-height:340px;overflow:auto;font-size:12.5px}
+.feed li{padding:6px 0;border-bottom:1px solid var(--line)}.feed .k{color:var(--acc2);font-weight:700;text-transform:uppercase;font-size:10.5px}
+pre{background:#0d1326;padding:10px;border-radius:8px;font-size:11.5px;overflow:auto;color:var(--mut)}
+.attr{color:var(--mut);font-size:12px}.attr a{color:var(--acc)}footer{color:var(--mut);text-align:center;padding:18px;font-size:12px}
+canvas{max-height:260px}.why{color:var(--mut);font-size:11px;max-width:260px;text-align:left}
